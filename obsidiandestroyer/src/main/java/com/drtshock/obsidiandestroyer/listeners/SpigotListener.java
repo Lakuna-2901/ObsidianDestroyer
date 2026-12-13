@@ -40,7 +40,7 @@ public class SpigotListener implements Listener {
                 bat.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 100, 1), true);
             }
             // Construct a new event but don't call it.
-            EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(bat, event.getBlock().getLocation(), event.blockList(), event.getYield());
+            EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(bat, event.getBlock().getLocation(), event.blockList(), event.getYield(), org.bukkit.ExplosionResult.KEEP);
             ChunkManager.getInstance().handleExplosion(entityExplodeEvent, event.getBlock().getLocation());
             if (bat != null) {
                 bat.remove(); // bye

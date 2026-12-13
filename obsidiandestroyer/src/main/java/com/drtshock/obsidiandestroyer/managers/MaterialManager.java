@@ -232,7 +232,7 @@ public class MaterialManager {
         if (durabilityMaterials.containsKey(material)) {
             EntityType eventTypeRep = entity.getType();
             switch (eventTypeRep) {
-                case PRIMED_TNT:
+                case TNT:
                     return durabilityMaterials.get(material).getTntDamage();
                 case SNOWBALL:
                     return 0;
@@ -242,7 +242,7 @@ public class MaterialManager {
                 case WITHER:
                 case WITHER_SKULL:
                     return durabilityMaterials.get(material).getWithersDamage();
-                case MINECART_TNT:
+                case TNT_MINECART:
                     return durabilityMaterials.get(material).getTntMinecartsDamage();
                 case FIREBALL:
                 case SMALL_FIREBALL:
@@ -250,7 +250,7 @@ public class MaterialManager {
                     return durabilityMaterials.get(material).getGhastsDamage();
                 case BAT:
                     return durabilityMaterials.get(material).getNullDamage();
-                case ENDER_CRYSTAL:
+                case END_CRYSTAL:
                     return durabilityMaterials.get(material).getEnderCrystalDamage();
                 default:
                     break;

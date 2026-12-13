@@ -1,5 +1,6 @@
 package com.drtshock.obsidiandestroyer.events;
 
+import org.bukkit.ExplosionResult;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
@@ -13,7 +14,7 @@ public class xEntityExplodeEvent extends EntityExplodeEvent {
     private List<Location> blockedLocationList;
 
     public xEntityExplodeEvent(Entity entity, Location location, List<Block> blockList, List<Block> bypassBlockList, List<Location> blockedLocationList, float yield) {
-        super(entity, location, blockList, yield);
+        super(entity, location, blockList, yield, ExplosionResult.KEEP);
         this.bypassBlockList = bypassBlockList;
         this.blockedLocationList = blockedLocationList;
     }

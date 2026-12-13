@@ -1,3 +1,8 @@
+Version 5.0.2-lakuna.1 (Lakuna revival port)
++ Port to Paper 1.21.1 / Java 21 (paper-api, api-version 1.21)
++ EntityType renames (PRIMED_TNT/MINECART_TNT/ENDER_CRYSTAL)
++ Explosion event constructors updated for ExplosionResult/BlockState
+
 Version 4.2.2
 + Implement Features with Factions
 

@@ -116,15 +116,15 @@ public class ChunkManager {
         if (detonator != null) {
             // Check for handled explosion types, with option to ignore
             switch (detonator.getType()) {
-                case PRIMED_TNT:
-                case MINECART_TNT:
+                case TNT:
+                case TNT_MINECART:
                 case CREEPER:
                 case WITHER:
                 case WITHER_SKULL:
                 case GHAST:
                 case FIREBALL:
                 case SMALL_FIREBALL:
-                case ENDER_CRYSTAL:
+                case END_CRYSTAL:
                     break;
                 case BAT:
                     if (ConfigManager.getInstance().getIgnoreUnhandledExplosionTypes()) {
@@ -548,7 +548,7 @@ public class ChunkManager {
                 // Chance to ignite nearby tnt, else ignore
                 if (Math.random() < 0.8) {
                     block.setType(Material.AIR);
-                    TNTPrimed tnt = (TNTPrimed) block.getWorld().spawnEntity(block.getLocation(), EntityType.PRIMED_TNT);
+                    TNTPrimed tnt = (TNTPrimed) block.getWorld().spawnEntity(block.getLocation(), EntityType.TNT);
                     tnt.setFuseTicks(Util.getRandomNumberFrom(0, 2));
                 }
             } else {
@@ -797,7 +797,7 @@ public class ChunkManager {
         ObsidianDestroyer.vdebug("eventTypeRep= " + eventTypeRep);
 
         // Check explosion types
-        if (eventTypeRep.equals(EntityType.PRIMED_TNT) && !MaterialManager.getInstance().getTntEnabled(blockTypeName, blockData)) {
+        if (eventTypeRep.equals(EntityType.TNT) && !MaterialManager.getInstance().getTntEnabled(blockTypeName, blockData)) {
             return DamageResult.NONE;
         }
         if (eventTypeRep.equals(EntityType.CREEPER) && !MaterialManager.getInstance().getCreepersEnabled(blockTypeName, blockData)) {
@@ -806,13 +806,13 @@ public class ChunkManager {
         if (eventTypeRep.equals(EntityType.WITHER) || eventTypeRep.equals(EntityType.WITHER_SKULL) && !MaterialManager.getInstance().getWithersEnabled(blockTypeName, blockData)) {
             return DamageResult.NONE;
         }
-        if (eventTypeRep.equals(EntityType.MINECART_TNT) && !MaterialManager.getInstance().getTntMinecartsEnabled(blockTypeName, blockData)) {
+        if (eventTypeRep.equals(EntityType.TNT_MINECART) && !MaterialManager.getInstance().getTntMinecartsEnabled(blockTypeName, blockData)) {
             return DamageResult.NONE;
         }
         if ((eventTypeRep.equals(EntityType.FIREBALL) || eventTypeRep.equals(EntityType.SMALL_FIREBALL) || eventTypeRep.equals(EntityType.GHAST)) && !MaterialManager.getInstance().getGhastsEnabled(blockTypeName, blockData)) {
             return DamageResult.NONE;
         }
-        if ((eventTypeRep.equals(EntityType.ENDER_CRYSTAL)) && !MaterialManager.getInstance().getEnderCrystalEnabled(blockTypeName, blockData)) {
+        if ((eventTypeRep.equals(EntityType.END_CRYSTAL)) && !MaterialManager.getInstance().getEnderCrystalEnabled(blockTypeName, blockData)) {
             return DamageResult.NONE;
         }
         if ((eventTypeRep.equals(EntityType.BAT)) && !MaterialManager.getInstance().getNullEnabled(blockTypeName, blockData)) {
@@ -920,7 +920,7 @@ public class ChunkManager {
 
         event.getBlockList().removeAll(blocklist);
 
-        org.bukkit.event.block.BlockExplodeEvent explosionEvent = new org.bukkit.event.block.BlockExplodeEvent(event.getImpactLocation().getBlock(), blocklist, 0.0f);
+        org.bukkit.event.block.BlockExplodeEvent explosionEvent = new org.bukkit.event.block.BlockExplodeEvent(event.getImpactLocation().getBlock(), event.getImpactLocation().getBlock().getState(), blocklist, 0.0f, org.bukkit.ExplosionResult.KEEP);
         ObsidianDestroyer.getInstance().getServer().getPluginManager().callEvent(explosionEvent);
 
         // Repopulate the events blocklist with blocks through the bypass
