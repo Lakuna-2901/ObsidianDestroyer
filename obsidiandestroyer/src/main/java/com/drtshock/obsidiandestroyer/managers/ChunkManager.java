@@ -513,7 +513,10 @@ public class ChunkManager {
 
         // ==========================
         // Create a new explosion event from the custom block lists
-        final xEntityExplodeEvent explosionEvent = new xEntityExplodeEvent(detonator, detonatorLoc, blocksDestroyed, bypassBlockList, blockedBlockLocations, event.getYield());
+        // Propagate the original event's ExplosionResult (for BlockExplodeEvent
+        // sources this was already carried into the synthetic entity event by
+        // SpigotListener) rather than reporting KEEP unconditionally.
+        final xEntityExplodeEvent explosionEvent = new xEntityExplodeEvent(detonator, detonatorLoc, blocksDestroyed, bypassBlockList, blockedBlockLocations, event.getYield(), event.getExplosionResult());
         // Call the new explosion event
         ObsidianDestroyer.getInstance().getServer().getPluginManager().callEvent(explosionEvent);
 
@@ -920,7 +923,13 @@ public class ChunkManager {
 
         event.getBlockList().removeAll(blocklist);
 
-        org.bukkit.event.block.BlockExplodeEvent explosionEvent = new org.bukkit.event.block.BlockExplodeEvent(event.getImpactLocation().getBlock(), event.getImpactLocation().getBlock().getState(), blocklist, 0.0f, org.bukkit.ExplosionResult.KEEP);
+        // No source explosion event exists on the Cannons piercing path, so
+        // there is no result to inherit. The listed managed blocks are the
+        // ones this plugin is about to damage (and possibly destroy) itself
+        // after giving listeners a chance to cancel or trim the list, so
+        // DESTROY describes the intent; KEEP would falsely signal that the
+        // blocks are meant to survive untouched.
+        org.bukkit.event.block.BlockExplodeEvent explosionEvent = new org.bukkit.event.block.BlockExplodeEvent(event.getImpactLocation().getBlock(), event.getImpactLocation().getBlock().getState(), blocklist, 0.0f, org.bukkit.ExplosionResult.DESTROY);
         ObsidianDestroyer.getInstance().getServer().getPluginManager().callEvent(explosionEvent);
 
         // Repopulate the events blocklist with blocks through the bypass

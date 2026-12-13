@@ -8,7 +8,7 @@
 
     <parent>
         <groupId>com.drtshock</groupId>
-        <artifactId>ObsidianDestroyer</artifactId>
+        <artifactId>ObsidianDestroyer-Parent</artifactId>
         <version>parent</version>
     </parent>
 

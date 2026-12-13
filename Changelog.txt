@@ -1,3 +1,12 @@
+Version 5.0.2-lakuna.2 (Lakuna revival port, review fixes)
++ Synthetic explosion events inherit the source ExplosionResult instead of
+  hard-coded KEEP (Cannons piercing path reports DESTROY; see code comments)
++ Factions/Cannons hooks require the dependency to be present and enabled;
+  unsupported/unloadable versions disable only that integration, and the
+  Cannons listener is not registered without a supported Cannons
++ Factions hook class is loaded only after the version matches
++ maven.compiler.release=21 unified in the parent POM
+
 Version 5.0.2-lakuna.1 (Lakuna revival port)
 + Port to Paper 1.21.1 / Java 21 (paper-api, api-version 1.21)
 + EntityType renames (PRIMED_TNT/MINECART_TNT/ENDER_CRYSTAL)

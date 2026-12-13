@@ -5,13 +5,14 @@
     <artifactId>ObsidianDestroyer</artifactId>
     <name>ObsidianDestroyer</name>
     <url>https://github.com/drtshock/ObsidianDestroyer</url>
-    <version>5.0.2-lakuna.1</version>
+    <version>5.0.2-lakuna.2</version>
 
-    <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
-    </properties>
+    <parent>
+        <groupId>com.drtshock</groupId>
+        <artifactId>ObsidianDestroyer-Parent</artifactId>
+        <version>parent</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
 
     <issueManagement>
         <system>GitHub</system>

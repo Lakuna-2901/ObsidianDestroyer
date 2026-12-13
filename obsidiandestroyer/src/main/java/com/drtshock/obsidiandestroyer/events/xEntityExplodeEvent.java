@@ -13,8 +13,11 @@ public class xEntityExplodeEvent extends EntityExplodeEvent {
     private List<Block> bypassBlockList;
     private List<Location> blockedLocationList;
 
-    public xEntityExplodeEvent(Entity entity, Location location, List<Block> blockList, List<Block> bypassBlockList, List<Location> blockedLocationList, float yield) {
-        super(entity, location, blockList, yield, ExplosionResult.KEEP);
+    public xEntityExplodeEvent(Entity entity, Location location, List<Block> blockList, List<Block> bypassBlockList, List<Location> blockedLocationList, float yield, ExplosionResult explosionResult) {
+        // Inherit the source explosion's result so listeners (e.g. protection
+        // plugins) see whether the original explosion was meant to keep,
+        // destroy, or decay blocks instead of a hard-coded KEEP.
+        super(entity, location, blockList, yield, explosionResult);
         this.bypassBlockList = bypassBlockList;
         this.blockedLocationList = blockedLocationList;
     }

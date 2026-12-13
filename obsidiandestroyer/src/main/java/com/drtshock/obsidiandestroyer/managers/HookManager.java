@@ -42,7 +42,10 @@ public class HookManager {
     private void checkCannonsHook() {
         Plugin plug = ObsidianDestroyer.getInstance().getServer().getPluginManager().getPlugin("Cannons");
 
-        if (plug != null) {
+        // Only hook a Cannons that is present AND enabled; a present-but-disabled
+        // plugin must not cause the Cannons-API listener to be registered.
+        if (plug != null && plug.isEnabled()) {
+          try {
             String[] ver = plug.getDescription().getVersion().split("\\.");
             int v = Integer.parseInt(ver[0]);
             int sv = 0;
@@ -64,8 +67,17 @@ public class HookManager {
                 ObsidianDestroyer.LOG.info("Cannons " + v + "." + sv + "-" + r + " Found, Enabling features.");
                 isCannonsHooked = true;
             } else {
-                ObsidianDestroyer.LOG.info("Cannons " + v + "." + sv + "-" + r + " Found, but only versions v2.0-R7 and above are supported!");
+                // Unsupported version: disable only the Cannons integration,
+                // the rest of the plugin keeps running.
+                ObsidianDestroyer.LOG.info("Cannons " + v + "." + sv + "-" + r + " Found, but only versions v2.0-R7 and above are supported! Cannons integration disabled.");
             }
+          } catch (RuntimeException e) {
+            // Unparseable version etc.: disable only the Cannons integration.
+            isCannonsHooked = false;
+            ObsidianDestroyer.LOG.warning("Could not determine Cannons version (" + e + "); Cannons integration disabled.");
+          }
+        } else if (plug != null) {
+            ObsidianDestroyer.LOG.info("Cannons found but not enabled; Cannons integration disabled.");
         }
     }
 
@@ -93,14 +105,28 @@ public class HookManager {
     private void checkFactions() {
         if (ConfigManager.getInstance().getHandleFactions()) {
             Plugin factions = ObsidianDestroyer.getInstance().getServer().getPluginManager().getPlugin("Factions");
-            if (factions != null) {
-                this.factions = new FactionsManager(ObsidianDestroyer.getInstance(), factions); // Loads the hooks internally, if nothing is found that's fine.
+            // Only build the integration when Factions is present AND enabled.
+            if (factions != null && factions.isEnabled()) {
+                try {
+                    this.factions = new FactionsManager(ObsidianDestroyer.getInstance(), factions); // Loads the hooks internally, if nothing is found that's fine.
+                } catch (LinkageError | RuntimeException e) {
+                    // Incompatible Factions/MassiveCore classes etc.: disable
+                    // only the Factions integration, not the whole plugin.
+                    this.factions = null;
+                    isFactionFound = false;
+                    ObsidianDestroyer.LOG.warning("Factions integration could not be loaded (" + e + "); continuing without it.");
+                    return;
+                }
                 if (this.factions.getFactions() == null) {
-                    ObsidianDestroyer.LOG.info("Factions was found, but the version " + factions.getDescription().getVersion() + " you have is not supported.");
+                    // Unsupported version: integration stays disabled
+                    // (isUsingFactions() requires a non-null hook).
+                    ObsidianDestroyer.LOG.info("Factions was found, but the version " + factions.getDescription().getVersion() + " you have is not supported. Factions integration disabled.");
                 } else {
                     isFactionFound = true;
                     ObsidianDestroyer.LOG.info("Factions hook for version " + factions.getDescription().getVersion() + " has been loaded!");
                 }
+            } else if (factions != null) {
+                ObsidianDestroyer.LOG.info("Factions found but not enabled; Factions integration disabled.");
             } else {
                 ObsidianDestroyer.LOG.info("Factions hook enabled, but Factions wasn't found. What were you thinking O_o");
             }

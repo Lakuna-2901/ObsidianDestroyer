@@ -7,7 +7,7 @@ By drtshock, squidicuz and a little bit from turt2live :3 We also love IntelliJ!
 
 [![Discord](https://imgur.com/MFRRBn4.png)](https://discord.gg/zqGS9Zj)
 
-## Lakuna port (5.0.2-lakuna.1)
+## Lakuna port (5.0.2-lakuna.2)
 
 Unofficial revival port for Paper 1.21.1 / Java 21, based on upstream 5.0.2
 (last upstream push 2022-07-25). Original authorship and GPL-3.0 licensing
@@ -21,6 +21,17 @@ Porting changes:
   ENDER_CRYSTAL -> END_CRYSTAL.
 - Synthetic EntityExplodeEvent / BlockExplodeEvent construction updated for
   the ExplosionResult (and BlockState) constructor parameters.
+
+Review fixes in 5.0.2-lakuna.2:
+- Synthetic explosion events now inherit the source event's ExplosionResult
+  instead of always reporting KEEP (the Cannons piercing path, which has no
+  source explosion event, reports DESTROY for the blocks it is about to
+  damage).
+- Factions/Cannons integrations are only built when the dependency plugin is
+  present and enabled; unsupported or unloadable versions disable only that
+  integration. The Cannons-API listener is not registered when Cannons is
+  absent, disabled, or unsupported.
+- Compiler level unified as maven.compiler.release=21 in the parent POM.
 
 Usage
 ===

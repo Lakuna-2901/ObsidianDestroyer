@@ -39,8 +39,11 @@ public class SpigotListener implements Listener {
             if (bat != null) {
                 bat.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 100, 1), true);
             }
-            // Construct a new event but don't call it.
-            EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(bat, event.getBlock().getLocation(), event.blockList(), event.getYield(), org.bukkit.ExplosionResult.KEEP);
+            // Construct a new event but don't call it. Carry over the source
+            // BlockExplodeEvent's ExplosionResult so the synthetic event (and
+            // the xEntityExplodeEvent later derived from it in ChunkManager)
+            // reports the original explosion's intent instead of always KEEP.
+            EntityExplodeEvent entityExplodeEvent = new EntityExplodeEvent(bat, event.getBlock().getLocation(), event.blockList(), event.getYield(), event.getExplosionResult());
             ChunkManager.getInstance().handleExplosion(entityExplodeEvent, event.getBlock().getLocation());
             if (bat != null) {
                 bat.remove(); // bye
